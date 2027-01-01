@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Gwyneth ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--white:#fffdfd;--blush:#fbe0e6;--rose:#e98ca0;--crimson:#b0123a;--ink:#4a2630;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:1.3rem/1.7 'Cormorant Garamond',Georgia,serif;color:var(--ink);background:linear-gradient(180deg,var(--white),var(--blush),var(--white)) fixed;overflow-x:hidden;text-align:center}
+section{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem 1.4rem;position:relative;z-index:1}
+[hidden]{display:none!important}
+.col{max-width:34rem}
+h1,h2,.script{font-family:'Dancing Script',cursive;color:var(--crimson);line-height:1.25}
+h1{font-size:clamp(3rem,13vw,5.5rem)}
+h2{font-size:clamp(2rem,8vw,3rem);margin-bottom:1.5rem}
+p{margin-bottom:1.1rem}
+.big{font-size:clamp(1.8rem,7vw,2.8rem);font-style:italic;line-height:1.35}
+button{font:600 1.2rem 'Cormorant Garamond',Georgia,serif;border:1.5px solid var(--crimson);border-radius:99px;padding:.75rem 1.8rem;background:var(--crimson);color:#fff;cursor:pointer;transition:transform .25s,box-shadow .25s;margin:.5rem}
+button:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 22px #b0123a44}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+button.soft{background:transparent;color:var(--crimson)}
+.pulse{animation:pulse 2.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px #b0123a14}}
+#music{position:fixed;top:.8rem;right:.8rem;z-index:9;padding:.3rem 1rem;font-size:1rem;background:#fffc;color:var(--crimson)}
+#story>section{display:none}
+#story>section.active{display:flex;animation:turn .8s both}
+@keyframes turn{from{opacity:0;transform:translateX(40px)}}
+.active .reveal{animation:rise 1.4s both .3s}
+.nav{display:flex;flex-wrap:wrap;justify-content:center;margin-top:2rem}
+.letter{background:#fff;padding:2.5rem 1.6rem;border-radius:6px;box-shadow:0 20px 60px #b0123a1f;text-align:left}
+#confess{background:radial-gradient(circle,#fff 0,#fbd3dc 55%,#f3a9b9 100%)}
+.gold{font-weight:600;color:var(--crimson);text-shadow:0 0 24px #fff}
+#bouquet{width:min(340px,90vw);margin:1rem auto;display:block;overflow:visible;filter:drop-shadow(0 0 22px #e98ca0aa)}
+.bloom{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform 1.3s cubic-bezier(.3,1.5,.5,1),opacity .8s}
+.wrap{opacity:0;transition:opacity 1.2s}
+.open .wrap{opacity:1}
+.open .bloom{opacity:1;transform:scale(1)}
+#after{opacity:0;visibility:hidden;transition:opacity 1.5s 2.2s,visibility 0s 2.2s}
+#after.show{opacity:1;visibility:visible}
+#answer{margin-top:1.5rem;max-width:32rem}
+#answer:not(:empty){animation:rise 1s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.fx{position:fixed;top:0;pointer-events:none;z-index:5;animation:fall linear forwards}
+@keyframes fall{from{transform:translateY(-8vh) rotate(0);opacity:0}15%{opacity:.85}to{transform:translateY(108vh) rotate(420deg);opacity:0}}
+.up{animation-name:up}
+@keyframes up{from{transform:translateY(105vh);opacity:0}20%{opacity:.7}to{transform:translateY(-10vh) rotate(25deg);opacity:0}}
+.petal{width:14px;height:18px;border-radius:80% 10% 70% 30%;background:linear-gradient(135deg,#e34a67,#9d0d31)}
+@media (prefers-reduced-motion:reduce){.fx{display:none}*{animation:none!important;transition-duration:.01s!important}}
+.letter{position:relative;border:1px solid #f3c4cf;outline:1px dashed #e98ca0;outline-offset:-10px;padding:4rem 2rem 2.5rem}
+.active .letter{animation:flip 1s both}
+@keyframes flip{from{opacity:0;transform:perspective(900px) rotateY(-55deg) scale(.92)}}
+.seal{position:absolute;top:-30px;left:calc(50% - 30px);width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e0486a,#9d0d31);color:#fff;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 6px 16px #b0123a55;animation:beat 1.6s infinite}
+@keyframes beat{15%,45%{transform:scale(1.14)}30%{transform:scale(1)}}
+.corner{position:absolute;bottom:14px;right:18px;color:var(--rose);animation:sway 3s ease-in-out infinite alternate}
+.corner.l{right:auto;left:18px;animation-delay:-1.5s}
+@keyframes sway{from{transform:rotate(-18deg) translateY(2px)}to{transform:rotate(18deg) translateY(-6px)}}
+.hint{font-size:1rem;opacity:.75;margin-top:1.2rem}
+.pop{position:fixed;pointer-events:none;z-index:8;color:var(--crimson);animation:pop .9s ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) scale(1.6);opacity:0}}
+</style>
+</head>
+<body>
+<button id="music" aria-pressed="false">♪ Music off</button>
+
+<!-- 1. OPENING -->
+<section id="start">
+  <h1>Hey, Gwyneth...</h1>
+  <p class="col">I made something for you. I hope you'll take a little time to read it.</p>
+  <button id="openBtn" class="pulse">Open my message ♡</button>
+</section>
+
+<main id="story" hidden>
+  <!-- 2. APOLOGY (edit your words here) -->
+  <section id="sorry">
+    <div class="col letter">
+      <p class="reveal">Gwyneth, first of all, I want to say I'm sorry.</p>
+      <p class="reveal">I'm sorry for disappointing you, and I'm sorry if I made you feel hurt. I want you to know that I never meant to hurt you, not even in the slightest.</p>
+      <p class="reveal">Sometimes I don't get everything right, and I know that my actions might not always reflect what I really feel. But please know that I never wanted to be the reason behind your sadness.</p>
+      <p class="reveal">I hope you know how much I appreciate you.</p>
+    </div>
+  </section>
+
+  <!-- 3. THINGS TO KNOW -->
+  <section>
+    <div class="col letter">
+      <h2>The things I want you to know</h2>
+      <p class="reveal">Time flies whenever you're around. Somehow, conversations with you never feel long enough, and even the simplest moments become something I look forward to.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="col letter">
+      <p class="reveal">I like you just the way you are. You don't have to pretend to be someone else or change anything about yourself just to be liked by me.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="col letter">
+      <p class="reveal">And honestly, I still want to know more about you. Your little habits, your favorite things, your stories, your random thoughts, and even the things you don't usually tell anyone. I want to discover more of the person you are, one day at a time.</p>
+    </div>
+  </section>
+
+  <!-- 4. CONFESSION -->
+  <section id="confess">
+    <div class="col">
+      <p class="reveal big">Gwyneth, there's something I've been wanting to tell you...</p>
+      <p class="reveal big gold" style="animation-delay:1.4s">I like you. And I don't want to keep that feeling to myself anymore.</p>
+      <p class="reveal big" style="animation-delay:3s">So, from now on, I officially want to court you, if you'll let me.</p>
+    </div>
+  </section>
+
+  <!-- 5. BOUQUET -->
+  <section id="flowers">
+    <h2>These flowers are for you, Gwyneth. ♡</h2>
+    <svg id="bouquet" viewBox="0 0 300 340" role="img" aria-label="Bouquet of red roses in white wrapping paper"></svg>
+    <button id="bloomBtn" class="pulse">Reveal your bouquet</button>
+    <div id="after">
+      <p class="big gold">Gwyneth, can I officially court you?</p>
+      <div id="choices">
+        <button id="yes">Yes, you can! ♡</button>
+        <button id="think" class="soft">I'd like to think about it.</button>
+      </div>
+      <div id="answer" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Falling petals, rising hearts, sparkles */
+function drop(type, fast) {
+  if (calm) return;
+  const e = document.createElement('span');
+  e.className = 'fx' + (type === 'heart' ? ' up' : '') + (type === 'petal' ? ' petal' : '');
+  if (type !== 'petal') {
+    e.textContent = type === 'heart' ? '♥' : '✦';
+    e.style.color = type === 'heart' ? '#d9486a' : '#e98ca0';
+    e.style.fontSize = 10 + Math.random() * 18 + 'px';
+  }
+  e.style.left = Math.random() * 96 + 'vw';
+  e.style.animationDuration = (fast ? 2.5 : 7) + Math.random() * 4 + 's';
+  document.body.appendChild(e);
+  e.onanimationend = () => e.remove();
+}
+let petals = false;
+setInterval(() => {
+  if (document.hidden) return;
+  drop(Math.random() < .5 ? 'heart' : 'spark');
+  if (petals) drop('petal');
+}, 700);
+
+/* Bouquet drawing */
+const rose = (x, y, r, d) => `<g transform="translate(${x} ${y})"><g class="bloom" style="transition-delay:${d}s">
+<circle r="${r}" fill="#b0123a"/>
+<path d="M${-r} 0Q${-r*.5} ${r*1.1} ${r*.4} ${r*.8}Q${-r*.2} ${r*.6} ${-r} 0Z" fill="#8d0b2d"/>
+<path d="M${-r*.7} ${-r*.2}C${-r*.4} ${-r} ${r*.7} ${-r*.8} ${r*.7} 0S${-r*.3} ${r*.8} ${-r*.4} ${r*.1}S${r*.3} ${-r*.5} ${r*.35} 0S0 ${r*.35} 0 0" fill="none" stroke="#f0728c" stroke-width="2.5" stroke-linecap="round"/></g></g>`;
+$('bouquet').innerHTML =
+  '<g class="wrap"><path d="M30 120L150 335L270 120L215 150L150 95L85 150Z" fill="#fff" stroke="#f1c3cd"/>' +
+  '<path d="M90 150L150 300M210 150L150 300" stroke="#4f7a52" stroke-width="5"/></g>' +
+  [[95,90,32],[150,65,35],[208,92,32],[70,140,28],[125,125,34],[182,130,34],[232,142,27],[152,175,31]]
+    .map((a, i) => rose(...a, .3 + i * .2)).join('') +
+  '<g class="wrap"><path d="M30 120Q95 215 175 205L150 335Z" fill="#fff" stroke="#f1c3cd"/>' +
+  '<path d="M270 120Q215 215 125 205L150 335Z" fill="#fff8f9" stroke="#f1c3cd"/>' +
+  '<path d="M150 240C110 210 100 265 150 248C200 265 190 210 150 240ZM148 247L128 290M152 247L174 288" fill="#e98ca0" stroke="#b0123a" stroke-width="3"/></g>';
+
+/* Music: an original soft tune generated in the browser, no audio files */
+let ctx, timer, step = 0, on = false;
+const chords = [[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,392]];
+function note() {
+  const chord = chords[Math.floor(step / 8) % 4];
+  const f = chord[[0,1,2,3,2,1,2,1][step % 8]] * 2;
+  const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+  o.type = 'sine';
+  o.frequency.value = f;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(.07, t + .03);
+  g.gain.exponentialRampToValueAtTime(.001, t + 1.8);
+  o.connect(g).connect(ctx.destination);
+  o.start(t);
+  o.stop(t + 1.9);
+  step++;
+}
+function setMusic(play) {
+  on = play;
+  clearInterval(timer);
+  if (on) {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    ctx.resume();
+    timer = setInterval(note, 480);
+  }
+  $('music').textContent = on ? '♪ Music on' : '♪ Music off';
+  $('music').setAttribute('aria-pressed', on);
+}
+$('music').onclick = () => setMusic(!on);
+
+/* Pages */
+const pages = [...document.querySelectorAll('#story > section')];
+function showPage(i) {
+  pages.forEach((p, n) => p.classList.toggle('active', n === i));
+  if (pages[i].id === 'confess' || pages[i].id === 'flowers') petals = true;
+  else petals = false;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+/* Wax seal and swaying hearts on each letter card */
+document.querySelectorAll('.letter').forEach(card => {
+  card.insertAdjacentHTML('afterbegin', '<span class="seal" aria-hidden="true">♥</span>');
+  card.insertAdjacentHTML('beforeend', '<span class="corner l" aria-hidden="true">❀</span><span class="corner" aria-hidden="true">❀</span>');
+});
+document.querySelector('.letter').insertAdjacentHTML('afterend', '<p class="hint">Tap anywhere for a little love ♡</p>');
+
+/* Hearts burst wherever she taps */
+addEventListener('pointerdown', e => {
+  if (calm) return;
+  for (let n = 0; n < 7; n++) {
+    const h = document.createElement('span');
+    const angle = n / 7 * Math.PI * 2;
+    h.className = 'pop';
+    h.textContent = '♥';
+    h.style.cssText = `left:${e.clientX - 6}px;top:${e.clientY - 12}px;--x:${Math.cos(angle) * 60}px;--y:${Math.sin(angle) * 60}px`;
+    document.body.appendChild(h);
+    h.onanimationend = () => h.remove();
+  }
+});
+
+pages.forEach((page, i) => {
+  const nav = document.createElement('div');
+  nav.className = 'nav';
+  const add = (text, to, cls) => {
+    const btn = document.createElement('button');
+    btn.textContent = text;
+    btn.className = cls;
+    btn.onclick = () => showPage(to);
+    nav.appendChild(btn);
+  };
+  if (i > 0) add('Back', i - 1, 'soft');
+  if (i < pages.length - 1) add('Next ♡', i + 1, '');
+  page.appendChild(nav);
+});
+
+$('openBtn').onclick = () => {
+  setMusic(true);
+  $('start').hidden = true;
+  $('story').hidden = false;
+  showPage(0);
+};
+
+$('bloomBtn').onclick = () => {
+  $('bouquet').classList.add('open');
+  $('bloomBtn').hidden = true;
+  $('after').classList.add('show');
+  for (let i = 0; i < 20; i++) setTimeout(() => drop('petal'), i * 120);
+};
+
+$('yes').onclick = () => {
+  $('choices').hidden = true;
+  $('answer').innerHTML = '<h2>YOU JUST MADE ME SMILE. ♡</h2><p>Thank you for giving me a chance. I promise to take my time getting to know you, making you smile, and showing you how much I appreciate you.</p>';
+  for (let i = 0; i < 120; i++) setTimeout(() => drop(['heart','petal','spark'][i % 3], true), i * 35);
+};
+
+/* The Yes button stays available, with no pressure either way */
+$('think').onclick = () => {
+  $('think').hidden = true;
+  $('answer').innerHTML = "<p>That's okay. Take all the time you need. I don't want you to feel pressured. Whatever your answer is, I'll respect it. ♡</p>";
+};
+</script>
+</body>
+</html>
